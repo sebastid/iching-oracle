@@ -1,4 +1,4 @@
-"""Example proxy; configure secrets on host, not in GitHub Pages."""
+"""Example  proxy; configure secrets on host, not in GitHub Pages."""
 import os
 from datetime import datetime, timezone
 import json
