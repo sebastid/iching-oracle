@@ -1,10 +1,6 @@
-# The Oracle v0.2.1 — Just-in-time quantum retrieval
-Replace the root files in your existing GitHub Pages repository. Export your journal first; its storage key is unchanged. Reopen online to update the service worker. Do not clear site data.
+# The Oracle v0.3.0 — Wisdom Engine
+Upload ONLY app.js, index.html, sw.js and wisdom.js to the root of the existing GitHub Pages repository. Keep your working Backend directory unchanged. Export the journal first; existing localStorage keys remain unchanged. Wait for Pages deployment, close and reopen the PWA online until v0.3.0 appears. Make a new reading and copy the prompt into ChatGPT. Quantum endpoint remains unchanged and is retrieved from local storage.
 
-Each click requests three quantum bytes from a trusted HTTPS backend, consumes 18 bits and discards six. No prefetch, stored entropy reuse or pseudorandom fallback. Legacy pool bytes are retired. Q1 provenance records client intention, request and receipt times and backend request/receipt times; physical measurement time is unknown. ANU may buffer measurements. No Q2/Q3 or subsecond measurement guarantee. Identical three-byte responses can legitimately occur and are not rejected. No question is sent to the entropy service.
+The knowledge base contains 64 themes and 384 bottom-to-top line notes, authored by AI as modern interpretive summaries. These are not classical quotations or verified translations. Editorial review and a source-text edition are pending. Reference for future verification: James Legge, The Yi King (1882), Sacred Books of the East vol. 16. No source texts were imported. The prompt includes only the selected primary theme, moving-line notes and relating theme (if changing lines exist). The AI is still external; no API integration added. Quantum timing remains Q1 (retrieval, not verified measurement).
 
-Deploy backend/ separately (Python, requirements.txt, ANU_API_KEY host secret, `uvicorn main:app --host 0.0.0.0 --port $PORT`). Configure the HTTPS /entropy URL in Quantum settings. Verify provider API, quota and licensing. Backend example requires authentication and rate limiting before public use; CORS is not authentication. Never expose API keys in GitHub Pages. Update frontend and backend together: v0.2's 1024-byte response is incompatible. Provider and browser/iPhone have not been live-tested.
-
-Physical casting and local unencrypted journal remain available offline after installation. AI guidance is via copied prompt to ChatGPT; integrated AI and full knowledge base are not included.
-
-Tests: node test.js; node --check app.js; node --check sw.js; python -m py_compile backend/main.py. Mock tests verify a separate request per draw and rejection of failures. They do not establish physical entropy freshness.
+Tests: node test.js; node --check app.js; node --check wisdom.js; node --check sw.js. Browser, live provider and AI output not tested for this release.
