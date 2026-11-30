@@ -1,4 +1,4 @@
-'use strict';
+'use strict'; 
 const $=id=>document.getElementById(id);
 // Trigrams in bottom-to-top binary order: heaven, lake, fire, thunder, wind, water, mountain, earth.
 const tri=['111','110','101','100','011','010','001','000'];
