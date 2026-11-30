@@ -1,4 +1,5 @@
 """Example  proxy; configure secrets on host, not in GitHub Pages."""
+import urllib.error
 import os
 from datetime import datetime, timezone
 import json
@@ -22,5 +23,15 @@ def entropy():
             raise ValueError('Invalid provider response')
         from fastapi.responses import JSONResponse
         return JSONResponse({'success':True,'source':'ANU Quantum Numbers','data':values,'providerRequested':requested,'providerReceived':datetime.now(timezone.utc).isoformat()},headers={'Cache-Control':'no-store'})
-    except Exception:
-        raise HTTPException(502, 'Quantum provider unavailable')
+
+    except urllib.error.HTTPError as e:
+        print(f"ANU HTTP error: {e.code}", flush=True)
+        raise HTTPException(502, f"ANU HTTP error: {e.code}")
+
+    except urllib.error.URLError as e:
+        print(f"ANU connection error: {type(e.reason).__name__}", flush=True)
+        raise HTTPException(502, "ANU connection error")
+
+    except Exception as e:
+        print(f"ANU processing error: {type(e).__name__}", flush=True)
+        raise HTTPException(502, "ANU processing error")
