@@ -35,3 +35,16 @@ def entropy():
     except Exception as e:
         print(f"ANU processing error: {type(e).__name__}", flush=True)
         raise HTTPException(502, "ANU processing error")
+
+
+@app.get('/health')
+def health():
+    from fastapi.responses import JSONResponse
+
+    configured = bool(os.environ.get('ANU_API_KEY'))
+
+    return JSONResponse(
+        {'status': 'ready' if configured else 'not_configured'},
+        status_code=200 if configured else 503,
+        headers={'Cache-Control': 'no-store'}
+    )
