@@ -1,0 +1,5 @@
+# Append to your existing Backend/main.py (do not replace its entropy route).
+@app.get('/health')
+def health():
+    from fastapi.responses import JSONResponse
+    return JSONResponse({'status': 'ready' if os.environ.get('ANU_API_KEY') else 'not_configured'}, status_code=200 if os.environ.get('ANU_API_KEY') else 503, headers={'Cache-Control': 'no-store'})
